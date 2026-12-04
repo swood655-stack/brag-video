@@ -95,7 +95,7 @@ const Opening: React.FC = () => {
 /* 2 ─ Chequemate title ─────────────────────────────────────────────── */
 const ChequemateTitle: React.FC = () => (
   <FeatureLayout
-    url={CM_URL}
+    url={CM_URL + "/dashboard"}
     left={
       <>
         <Caption
@@ -109,12 +109,12 @@ const ChequemateTitle: React.FC = () => (
     }
   >
     <Camera
-      src="cm_hero.png"
+      src="cm2_dash_top.png"
       w={FRAME_W}
       h={FRAME_H}
       keys={[
         { f: 0, x: 0.5, y: 0.5, s: 1.0 },
-        { f: 165, x: 0.5, y: 0.42, s: 1.08 },
+        { f: 165, x: 0.5, y: 0.45, s: 1.08 },
       ]}
     />
   </FeatureLayout>
@@ -123,7 +123,7 @@ const ChequemateTitle: React.FC = () => (
 /* 3 ─ Left until payday ────────────────────────────────────────────── */
 const LeftUntilPayday: React.FC = () => (
   <FeatureLayout
-    url={CM_URL}
+    url={CM_URL + "/dashboard"}
     left={
       <Caption
         eyebrow="Chequemate"
@@ -133,24 +133,24 @@ const LeftUntilPayday: React.FC = () => (
     }
   >
     <Camera
-      src="cm_hero.png"
+      src="cm2_dash_top.png"
       w={FRAME_W}
       h={FRAME_H}
       keys={[
-        { f: 0, x: 0.55, y: 0.45, s: 1.08 },
-        { f: 70, x: 0.68, y: 0.29, s: 2.55 },
-        { f: 240, x: 0.68, y: 0.31, s: 2.7 },
+        { f: 0, x: 0.5, y: 0.45, s: 1.08 },
+        { f: 75, x: 0.42, y: 0.35, s: 2.15 },
+        { f: 240, x: 0.42, y: 0.36, s: 2.25 },
       ]}
     />
   </FeatureLayout>
 );
 
-/* 4 ─ Paycheque budgets → extra-cheque months (one continuous pan) ── */
+/* 4 ─ Paycheque calendar → 3-paycheque month (one continuous move) ── */
 const Budgets: React.FC = () => {
   const SWITCH = 190;
   return (
     <FeatureLayout
-      url={CM_URL}
+      url={CM_URL + "/dashboard"}
       left={
         <div style={{ position: "relative", height: 420 }}>
           <div style={{ position: "absolute", top: 60, left: 0, right: 0 }}>
@@ -171,15 +171,15 @@ const Budgets: React.FC = () => {
       }
     >
       <Camera
-        src="cm_features.png"
+        src="cm2_dash_top.png"
         w={FRAME_W}
         h={FRAME_H}
         keys={[
-          { f: 0, x: 0.32, y: 0.14, s: 3.2 },
-          { f: 70, x: 0.305, y: 0.14, s: 3.3 },
-          { f: SWITCH - 20, x: 0.305, y: 0.14, s: 3.35 },
-          { f: SWITCH + 45, x: 0.7, y: 0.14, s: 3.35 },
-          { f: 390, x: 0.7, y: 0.14, s: 3.4 },
+          { f: 0, x: 0.6, y: 0.4, s: 1.3 },
+          { f: 70, x: 0.81, y: 0.4, s: 2.0 },
+          { f: SWITCH - 20, x: 0.81, y: 0.4, s: 2.08 },
+          { f: SWITCH + 45, x: 0.42, y: 0.655, s: 2.2 },
+          { f: 390, x: 0.42, y: 0.655, s: 2.3 },
         ]}
       />
     </FeatureLayout>
@@ -188,11 +188,11 @@ const Budgets: React.FC = () => {
 
 /* 5 ─ "Can I afford this?" ─────────────────────────────────────────── */
 const Chat: React.FC = () => {
-  const SWITCH = 130;
+  const SWITCH = 140;
   const x = useXfade(SWITCH);
   return (
     <FeatureLayout
-      url={CM_URL}
+      url={CM_URL + "/ask"}
       left={
         <Caption
           eyebrow="Chequemate"
@@ -202,54 +202,67 @@ const Chat: React.FC = () => {
       }
     >
       <Camera
-        src="cm_hero.png"
+        src="cm2_chat_concert.png"
         w={FRAME_W}
         h={FRAME_H}
         keys={[
-          { f: 0, x: 0.68, y: 0.5, s: 2.55 },
-          { f: SWITCH + 20, x: 0.68, y: 0.54, s: 2.7 },
+          { f: 0, x: 0.42, y: 0.5, s: 1.25 },
+          { f: 60, x: 0.405, y: 0.8, s: 2.3 },
+          { f: SWITCH + 20, x: 0.405, y: 0.8, s: 2.36 },
         ]}
       />
       <Camera
-        src="cm_chat_isolated.png"
+        src="cm2_chat_laptop.png"
         w={FRAME_W}
         h={FRAME_H}
         opacity={x}
         keys={[
-          { f: SWITCH, x: 0.5, y: 0.5, s: 2.9 },
-          { f: 270, x: 0.5, y: 0.5, s: 3.25 },
+          { f: SWITCH, x: 0.405, y: 0.8, s: 2.3 },
+          { f: 270, x: 0.405, y: 0.8, s: 2.4 },
         ]}
       />
     </FeatureLayout>
   );
 };
 
-/* 6 ─ Six agents ───────────────────────────────────────────────────── */
-const Agents: React.FC = () => (
-  <FeatureLayout
-    url={CM_URL + "/#how"}
-    left={
-      <Caption
-        eyebrow="Under the hood"
-        title="Six AI agents. Live Bank of Canada data."
-        sub="The math runs in code, so the numbers are right."
+/* 6 ─ Six agents → live Bank of Canada data ────────────────────────── */
+const Agents: React.FC = () => {
+  const SWITCH = 160;
+  const x = useXfade(SWITCH);
+  return (
+    <FeatureLayout
+      url={x < 0.5 ? CM_URL + "/ask" : CM_URL + "/learn"}
+      left={
+        <Caption
+          eyebrow="Under the hood"
+          title="Six AI agents. Live Bank of Canada data."
+          sub="The math runs in code, so the numbers are right."
+        />
+      }
+    >
+      <Camera
+        src="cm2_chat_concert.png"
+        w={FRAME_W}
+        h={FRAME_H}
+        keys={[
+          { f: 0, x: 0.8, y: 0.4, s: 1.6 },
+          { f: 40, x: 0.8, y: 0.33, s: 2.6 },
+          { f: SWITCH - 15, x: 0.8, y: 0.79, s: 2.6 },
+        ]}
       />
-    }
-  >
-    <Camera
-      src="cm_agents_section.png"
-      w={FRAME_W}
-      h={FRAME_H}
-      keys={[
-        { f: 0, x: 0.5, y: 0.5, s: 1.0 },
-        { f: 45, x: 0.5, y: 0.5, s: 1.03 },
-        { f: 105, x: 0.25, y: 0.715, s: 2.0 },
-        { f: 245, x: 0.75, y: 0.715, s: 2.0 },
-        { f: 270, x: 0.75, y: 0.715, s: 2.02 },
-      ]}
-    />
-  </FeatureLayout>
-);
+      <Camera
+        src="cm2_learn.png"
+        w={FRAME_W}
+        h={FRAME_H}
+        opacity={x}
+        keys={[
+          { f: SWITCH, x: 0.565, y: 0.24, s: 1.3 },
+          { f: 270, x: 0.565, y: 0.24, s: 1.42 },
+        ]}
+      />
+    </FeatureLayout>
+  );
+};
 
 /* 7 ─ ReelMatch title ──────────────────────────────────────────────── */
 const ReelMatchTitle: React.FC = () => (
