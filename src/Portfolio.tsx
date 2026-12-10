@@ -355,7 +355,7 @@ const WhyItMatters: React.FC = () => {
       >
         <Caption
           eyebrow="Why it matters for a bank"
-          title="What I'd bring to the desk"
+          title="What I'd bring to the team"
           titleSize={72}
         />
         <div style={{ marginTop: 56 }}>
