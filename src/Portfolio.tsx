@@ -6,6 +6,7 @@ import {
   Background,
   Camera,
   Caption,
+  Key,
   FeatureLayout,
   FRAME_H,
   FRAME_W,
@@ -15,6 +16,8 @@ import {
 import { EASE, TRANSITION, theme } from "./theme";
 
 const CM_URL = "chequemate-two.vercel.app";
+const COMPS_URL = "energy-comps.vercel.app";
+const MA_URL = "energy-ma-tracker.vercel.app";
 const RM_URL = "reelmatch-fwtxbg5alw7zqb6bsy8ifg.streamlit.app";
 const ease = Easing.bezier(...EASE);
 
@@ -99,7 +102,7 @@ const ChequemateTitle: React.FC = () => (
     left={
       <>
         <Caption
-          eyebrow="Project 01"
+          eyebrow="Project 03"
           title="Chequemate"
           sub="A budget built around your paycheque"
           titleSize={84}
@@ -271,7 +274,7 @@ const ReelMatchTitle: React.FC = () => (
     left={
       <>
         <Caption
-          eyebrow="Project 02"
+          eyebrow="Project 04"
           title="ReelMatch"
           sub="Movie recommendations built on the TMDB API"
           titleSize={84}
@@ -467,9 +470,259 @@ const EndCard: React.FC = () => {
   );
 };
 
+
+/* ─ Valuation tools (Projects 01 and 02) ───────────────────────────── */
+type Layer = { src: string; keys: Key[]; at?: number };
+
+/* One framed shot (or a cross-fade between two) with a caption on the left */
+const Shot: React.FC<{
+  url: string;
+  eyebrow: string;
+  title: string;
+  layers: Layer[];
+}> = ({ url, eyebrow, title, layers }) => {
+  const f = useCurrentFrame();
+  return (
+    <FeatureLayout
+      url={url}
+      left={<Caption eyebrow={eyebrow} title={title} titleSize={48} />}
+    >
+      {layers.map((l, i) => (
+        <Camera
+          key={l.src}
+          src={l.src}
+          w={FRAME_W}
+          h={FRAME_H}
+          keys={l.keys}
+          opacity={
+            l.at === undefined
+              ? 1
+              : interpolate(f, [l.at, l.at + 18], [0, 1], {
+                  extrapolateLeft: "clamp",
+                  extrapolateRight: "clamp",
+                  easing: ease,
+                })
+          }
+        />
+      ))}
+    </FeatureLayout>
+  );
+};
+
+const ToolTitle: React.FC<{
+  n: string;
+  title: string;
+  sub: string;
+  url: string;
+  src: string;
+}> = ({ n, title, sub, url, src }) => (
+  <FeatureLayout
+    url={url}
+    left={
+      <>
+        <Caption eyebrow={`Project ${n}`} title={title} sub={sub} titleSize={68} />
+        <LivePill url={url} delay={34} />
+      </>
+    }
+  >
+    <Camera
+      src={src}
+      w={FRAME_W}
+      h={FRAME_H}
+      keys={[
+        { f: 0, x: 0.5, y: 0.5, s: 1.0 },
+        { f: 150, x: 0.5, y: 0.45, s: 1.1 },
+      ]}
+    />
+  </FeatureLayout>
+);
+
+const CE = "Calgary Energy Comps";
+const MA = "Calgary Energy M&A Tracker";
+
+const CompsTitle: React.FC = () => (
+  <ToolTitle
+    n="01"
+    title={CE}
+    sub="Values six Calgary producers against their peers"
+    url={COMPS_URL}
+    src="vt_comps_suncor.png"
+  />
+);
+const Comps1: React.FC = () => (
+  <Shot
+    url={COMPS_URL}
+    eyebrow={CE}
+    title="Values any Calgary producer on three standard energy multiples"
+    layers={[
+      {
+        src: "vt_comps_suncor.png",
+        keys: [
+          { f: 0, x: 0.5, y: 0.45, s: 1.05 },
+          { f: 70, x: 0.5, y: 0.385, s: 1.3 },
+          { f: 150, x: 0.5, y: 0.385, s: 1.33 },
+        ],
+      },
+    ]}
+  />
+);
+const Comps2: React.FC = () => (
+  <Shot
+    url={COMPS_URL}
+    eyebrow={CE}
+    title="Pick a company and every number, chart and headline updates"
+    layers={[
+      {
+        src: "vt_comps_suncor.png",
+        keys: [
+          { f: 0, x: 0.5, y: 0.385, s: 1.33 },
+          { f: 60, x: 0.5, y: 0.385, s: 1.34 },
+        ],
+      },
+      {
+        src: "vt_comps_tourmaline.png",
+        at: 55,
+        keys: [
+          { f: 55, x: 0.5, y: 0.385, s: 1.34 },
+          { f: 180, x: 0.5, y: 0.385, s: 1.4 },
+        ],
+      },
+    ]}
+  />
+);
+const Comps3: React.FC = () => (
+  <Shot
+    url={COMPS_URL}
+    eyebrow={CE}
+    title="The analysis writes itself from the live figures"
+    layers={[
+      {
+        src: "vt_comps_analysis.png",
+        keys: [
+          { f: 0, x: 0.5, y: 0.33, s: 1.4 },
+          { f: 70, x: 0.5, y: 0.33, s: 1.75 },
+          { f: 150, x: 0.5, y: 0.34, s: 1.8 },
+        ],
+      },
+    ]}
+  />
+);
+const Comps4: React.FC = () => (
+  <Shot
+    url={COMPS_URL}
+    eyebrow={CE}
+    title="Real Q3 2026 results and Dec 4, 2026 share prices"
+    layers={[
+      {
+        src: "vt_comps_table.png",
+        keys: [
+          { f: 0, x: 0.5, y: 0.3, s: 1.5 },
+          { f: 60, x: 0.5, y: 0.3, s: 1.55 },
+          { f: 125, x: 0.72, y: 0.8, s: 2.3 },
+          { f: 150, x: 0.72, y: 0.8, s: 2.32 },
+        ],
+      },
+    ]}
+  />
+);
+
+const MATitle: React.FC = () => (
+  <ToolTitle
+    n="02"
+    title={MA}
+    sub="What buyers have actually paid, and what that implies today"
+    url={MA_URL}
+    src="vt_ma_all.png"
+  />
+);
+const MA1: React.FC = () => (
+  <Shot
+    url={MA_URL}
+    eyebrow={MA}
+    title="Eight real Western Canadian deals, priced per flowing barrel"
+    layers={[
+      {
+        src: "vt_ma_all.png",
+        keys: [
+          { f: 0, x: 0.5, y: 0.5, s: 1.1 },
+          { f: 70, x: 0.645, y: 0.69, s: 1.85 },
+          { f: 150, x: 0.645, y: 0.69, s: 1.9 },
+        ],
+      },
+    ]}
+  />
+);
+const MA2: React.FC = () => (
+  <Shot
+    url={MA_URL}
+    eyebrow={MA}
+    title="Oil sands barrels have sold for nearly twice Montney gas barrels"
+    layers={[
+      {
+        src: "vt_ma_oilsands.png",
+        keys: [
+          { f: 0, x: 0.5, y: 0.33, s: 1.5 },
+          { f: 100, x: 0.5, y: 0.33, s: 1.55 },
+        ],
+      },
+      {
+        src: "vt_ma_montney.png",
+        at: 90,
+        keys: [
+          { f: 90, x: 0.5, y: 0.33, s: 1.55 },
+          { f: 180, x: 0.5, y: 0.33, s: 1.6 },
+        ],
+      },
+    ]}
+  />
+);
+const MA3: React.FC = () => (
+  <Shot
+    url={MA_URL}
+    eyebrow={MA}
+    title="Estimates what a buyer would pay for any company today"
+    layers={[
+      {
+        src: "vt_ma_calc.png",
+        keys: [
+          { f: 0, x: 0.5, y: 0.3, s: 1.45 },
+          { f: 70, x: 0.5, y: 0.3, s: 1.7 },
+          { f: 150, x: 0.5, y: 0.3, s: 1.73 },
+        ],
+      },
+    ]}
+  />
+);
+const MA4: React.FC = () => (
+  <Shot
+    url={MA_URL}
+    eyebrow={MA}
+    title="Every deal sourced from its public announcement"
+    layers={[
+      {
+        src: "vt_ma_deals.png",
+        keys: [
+          { f: 0, x: 0.5, y: 0.38, s: 1.55 },
+          { f: 150, x: 0.5, y: 0.45, s: 1.65 },
+        ],
+      },
+    ]}
+  />
+);
+
 /* ─ Timeline ───────────────────────────────────────────────────────── */
 export const SCENES: [React.FC, number][] = [
   [Opening, 210],
+  [CompsTitle, 150],
+  [Comps1, 150],
+  [Comps2, 180],
+  [Comps3, 150],
+  [Comps4, 150],
+  [MATitle, 150],
+  [MA1, 150],
+  [MA2, 180],
+  [MA3, 150],
+  [MA4, 150],
   [ChequemateTitle, 165],
   [LeftUntilPayday, 240],
   [Budgets, 390],
