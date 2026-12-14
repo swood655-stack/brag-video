@@ -1,6 +1,6 @@
 # brag-video
 
-A 2:06 portfolio video (1920×1080, 30fps, H.264), built in code with Remotion.
+A 1:51 portfolio video (1920×1080, 30fps, H.264), built in code with Remotion.
 
 - Final video: `final/sam-woods-portfolio.mp4`
 - Scenes and on-screen text: `src/Portfolio.tsx`
@@ -22,3 +22,4 @@ Each key is a frame number, a focal point (0–1 across the image) and a zoom le
 ## Backups
 
 - `final/backup/sam-woods-portfolio_2026-12-04.mp4`: the 79-second version from before the valuation tools were added.
+- `final/backup/sam-woods-portfolio_2026-12-14_with-reelmatch.mp4`: the 2:06 version with ReelMatch as Project 04.

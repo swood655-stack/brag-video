@@ -18,7 +18,6 @@ import { EASE, TRANSITION, theme } from "./theme";
 const CM_URL = "chequemate-two.vercel.app";
 const COMPS_URL = "energy-comps.vercel.app";
 const MA_URL = "energy-ma-tracker.vercel.app";
-const RM_URL = "reelmatch-fwtxbg5alw7zqb6bsy8ifg.streamlit.app";
 const ease = Easing.bezier(...EASE);
 
 /* Cross-fade helper for two shots inside one frame */
@@ -266,79 +265,6 @@ const Agents: React.FC = () => {
     </FeatureLayout>
   );
 };
-
-/* 7 ─ ReelMatch title ──────────────────────────────────────────────── */
-const ReelMatchTitle: React.FC = () => (
-  <FeatureLayout
-    url={RM_URL}
-    left={
-      <>
-        <Caption
-          eyebrow="Project 04"
-          title="ReelMatch"
-          sub="Movie recommendations built on the TMDB API"
-          titleSize={84}
-        />
-      </>
-    }
-  >
-    <Camera
-      src="rm_home.png"
-      w={FRAME_W}
-      h={FRAME_H}
-      keys={[
-        { f: 0, x: 0.5, y: 0.5, s: 1.0 },
-        { f: 150, x: 0.64, y: 0.6, s: 1.32 },
-      ]}
-    />
-  </FeatureLayout>
-);
-
-/* 8 ─ Similar movies ───────────────────────────────────────────────── */
-const Similar: React.FC = () => (
-  <FeatureLayout
-    url={RM_URL}
-    left={
-      <Caption eyebrow="ReelMatch" title="Ranked matches, each with a reason" />
-    }
-  >
-    <Camera
-      src="rm_similar_darkknight.png"
-      w={FRAME_W}
-      h={FRAME_H}
-      keys={[
-        { f: 0, x: 0.55, y: 0.35, s: 1.1 },
-        { f: 55, x: 0.43, y: 0.37, s: 1.9 },
-        { f: 165, x: 0.43, y: 0.375, s: 2.0 },
-      ]}
-    />
-  </FeatureLayout>
-);
-
-/* 9 ─ Ask ReelMatch ────────────────────────────────────────────────── */
-const Ask: React.FC = () => (
-  <FeatureLayout
-    url={RM_URL}
-    left={
-      <Caption
-        eyebrow="ReelMatch"
-        title="Search in plain English"
-        sub="New tools, shipped fast"
-      />
-    }
-  >
-    <Camera
-      src="rm_ask_top.png"
-      w={FRAME_W}
-      h={FRAME_H}
-      keys={[
-        { f: 0, x: 0.45, y: 0.3, s: 1.2 },
-        { f: 55, x: 0.42, y: 0.4, s: 1.85 },
-        { f: 165, x: 0.43, y: 0.45, s: 1.95 },
-      ]}
-    />
-  </FeatureLayout>
-);
 
 /* 10 ─ Why it matters ──────────────────────────────────────────────── */
 const WhyItMatters: React.FC = () => {
@@ -728,9 +654,6 @@ export const SCENES: [React.FC, number][] = [
   [Budgets, 390],
   [Chat, 270],
   [Agents, 270],
-  [ReelMatchTitle, 150],
-  [Similar, 165],
-  [Ask, 165],
   [WhyItMatters, 240],
   [EndCard, 255],
 ];
